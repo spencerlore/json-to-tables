@@ -1,0 +1,21 @@
+[
+  {
+    "id": "A-1001",
+    "placed_at": "2026-03-02T09:14:00Z",
+    "paid": true,
+    "customer": { "name": "Ada", "address": { "city": "Leeds", "postcode": "LS1 4AP" } },
+    "lines": [
+      { "sku": "MUG-01", "qty": 2, "price": 8.5, "discounts": [{ "code": "SPRING", "amount": 1.5 }] },
+      { "sku": "TEA-12", "qty": 1, "price": 12 }
+    ],
+    "tags": ["gift", "fragile"]
+  },
+  {
+    "id": "A-1002",
+    "placed_at": "2026-03-02T11:40:30Z",
+    "paid": false,
+    "customer": { "name": "Bram", "address": { "city": "Lyon" } },
+    "lines": [{ "sku": "MUG-01", "qty": "6", "price": 8.5 }],
+    "tags": []
+  }
+]
