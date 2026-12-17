@@ -1,0 +1,31 @@
+{
+  "name": "json-to-tables",
+  "version": "0.1.0",
+  "description": "Splits nested JSON into flat tables with keys between them, and writes the CREATE TABLE statements.",
+  "author": "Spencer Lore",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/json-to-tables.d.ts",
+      "default": "./dist/json-to-tables.js"
+    }
+  },
+  "bin": {
+    "json-to-tables": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
