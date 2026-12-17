@@ -91,7 +91,7 @@ test('mixed types are text, with a warning', () => {
   assert.deepEqual(typeOf('2026-03-01', 'n/a'), ['text', 'mixed types']);
   const { tables, warnings } = toTables('[{"qty":1},{"qty":"six"},{"qty":2.50},{"qty":3}]');
   assert.deepEqual(tables[0].rows.map(r => r[1]), ['1', 'six', '2.50', '3']);
-  assert.equal(warnings[0].message, 'is integer twice and text once and real once. The column is text');
+  assert.equal(warnings[0].message, 'is integer twice, text once and real once. The column is text');
 });
 
 test('times that a timestamp column would change stay text', () => {
@@ -120,7 +120,7 @@ test('a field that is sometimes an object and sometimes not', () => {
   assert.deepEqual(names(tables[0]), ['records_key', 'at', 'at_city']);
   assert.deepEqual(tables[0].rows, [[1, null, 'Leeds'], [2, 'unknown', null], [3, null, null], [4, null, null]]);
   assert.deepEqual(tables[1].rows.map(r => r[3]), ['Lyon', 'Oslo']);
-  assert.equal(warnings[0].message, 'is an object once and an array once and a plain value once. Each goes where it would have gone by itself');
+  assert.equal(warnings[0].message, 'is an object once, an array once and a plain value once. Each goes where it would have gone by itself');
   assert.deepEqual(rebuild(tables), [...data.slice(0, 3), null]);
 });
 

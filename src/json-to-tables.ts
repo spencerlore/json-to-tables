@@ -243,7 +243,7 @@ export function toTables(text: string, name = 'records'): Result {
     const walk = (f: Field) => {
       const plain = [...f.looks.values()].reduce((a, b) => a + b, 0);
       const shapes = ([[f.objects, 'an object'], [f.arrays, 'an array'], [plain, 'a plain value']] as [number, string][]).filter(([n]) => n);
-      if (shapes.length > 1) warn('mixed shapes', f.label, `is ${shapes.map(([n, what]) => `${what} ${times(n)}`).join(' and ')}. Each goes where it would have gone by itself`);
+      if (shapes.length > 1) warn('mixed shapes', f.label, `is ${list(shapes.map(([n, what]) => `${what} ${times(n)}`))}. Each goes where it would have gone by itself`);
       if (plain || (f.nulls && !f.objects && !f.arrays)) {
         const name = claim(taken, f.path.length ? f.path.join('_') : 'value', f.label, 'column');
         f.column = table.columns.push({ name, type: settle(f, warn), nullable: false, role: 'data', path: f.path }) - 1;
@@ -296,10 +296,11 @@ function settle(f: Field, warn: (kind: Warning['kind'], path: string, message: s
   } else if (only('date', 'timestamp', 'UTC timestamp', 'timestamp with an offset')) {
     warn('time kept as text', f.label, seen.includes('timestamp with an offset') ? 'has times with an offset from UTC, which a timestamp column would drop, so it is text'
       : 'has times in UTC and times with no zone, so it is text');
-  } else warn('mixed types', f.label, `is ${[...f.looks].map(([l, n]) => `${l} ${times(n)}`).join(' and ')}. The column is text`);
+  } else warn('mixed types', f.label, `is ${list([...f.looks].map(([l, n]) => `${l} ${times(n)}`))}. The column is text`);
   return 'text';
 }
 
+const list = (items: string[]) => [items.slice(0, -1).join(', '), items[items.length - 1]].filter(Boolean).join(' and ');
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
 const join = (label: string, key: string) => (/^[\p{L}\p{N}_$-]+$/u.test(key) ? (label ? `${label}.${key}` : key) : `${label}[${JSON.stringify(key)}]`);
 
